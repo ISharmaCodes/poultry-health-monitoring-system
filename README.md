@@ -27,6 +27,33 @@ The prototype processes uploaded images locally and provides monitoring results 
 - **Historical Records:** Stores monitoring metadata using SQLite.
 - **Model Evaluation:** Includes experiments comparing MobileNetV2, MobileNetV3Small and EfficientNetB0.
 
+## Alert Generation Mechanism
+
+The system uses temporal evidence accumulation and adaptive thresholding to determine whether a poultry health alert should be generated.
+
+A single image prediction does not automatically trigger an alert. Instead, the system considers prediction confidence, uncertainty, environmental risk and evidence accumulated across repeated observations.
+
+### Alert Workflow
+
+1. **Single Observation:** The uploaded image is analysed by MobileNetV2. The system generates a predicted health class, confidence score and uncertainty estimate.
+
+2. **Evidence Accumulation:** Disease-related evidence is accumulated across repeated observations using a time-decay mechanism.
+
+3. **Environmental Risk:** Temperature, humidity and ammonia inputs contribute to the environmental risk score.
+
+4. **Adaptive Threshold:** The alert threshold is adjusted according to the estimated environmental risk.
+
+5. **Alert Decision:** The accumulated temporal evidence is compared against the applicable threshold to determine whether an alert should be generated.
+
+### Demonstration
+
+- **Analyze Image:** Performs a single image prediction and displays the classification and current alert status.
+- **Run 3 Observations:** Performs three repeated observations using the uploaded image and demonstrates how temporal evidence accumulates across observations.
+
+A single observation may display NORMAL because the accumulated evidence has not reached the alert threshold. Repeated observations may increase the evidence score and trigger an ALERT when the applicable threshold is crossed.
+
+The alert mechanism is an experimental decision-support approach and has not been clinically validated for real poultry farm deployment.
+
 ## System Architecture
 
 The system follows the workflow below:
@@ -174,6 +201,30 @@ npm run dev
 The frontend runs at:
 
 `http://localhost:5173`
+
+
+## Sample Images for Testing
+
+A small collection of sample poultry images is included in the `sample_images/` directory to help users test the application.
+
+The folder contains one sample image for each supported health category:
+
+- Healthy
+- Bumblefoot
+- Coryza
+- CRD
+- Fowlpox
+
+### How to Test
+
+1. Start the backend and frontend services.
+2. Open the application in your browser.
+3. Navigate to **Live Monitoring**.
+4. Select an image from the `sample_images/` folder.
+5. Click **Analyze Image** to view the classification result.
+6. Click **Run 3 Observations** to demonstrate repeated monitoring and temporal evidence accumulation.
+
+These images are provided for demonstration purposes only.
 
 ## Dataset
 
