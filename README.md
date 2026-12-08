@@ -54,6 +54,39 @@ A single observation may display NORMAL because the accumulated evidence has not
 
 The alert mechanism is an experimental decision-support approach and has not been clinically validated for real poultry farm deployment.
 
+
+## Application Screenshots
+
+### 1. Dashboard
+Provides an overview of the monitoring system, displaying key statistics and recent poultry health observations.
+
+![Dashboard](screenshots/Dashboard.png)
+
+### 2. Live Monitoring: Normal Status
+Displays the AI classification result for an uploaded poultry image, including the predicted class, confidence, uncertainty, and temporal evidence. The alert status remains NORMAL when accumulated evidence is below the threshold.
+
+![Live Monitoring Normal](screenshots/live_monitoring_normal.png)
+
+### 3. Live Monitoring: Alert Status
+Shows the monitoring result after repeated observations cause temporal evidence to exceed the configured threshold, triggering an ALERT.
+
+![Live Monitoring Alert](screenshots/live_monitoring_ALERT.png)
+
+### 4. Temporal Evidence Monitoring
+Illustrates how evidence accumulates across repeated observations and how the system transitions from NORMAL to ALERT when the threshold is reached.
+
+![Temporal Monitoring](screenshots/Temporal_monitoring.png)
+
+### 5. Alert Notifications
+Displays generated health-risk notifications, including the predicted disease class and accumulated temporal evidence.
+
+![Alerts](screenshots/Alerts.png)
+
+### 6. Historical Observations
+Displays previously recorded monitoring results, including prediction class, confidence, evidence score, environmental risk, and alert status.
+
+![History](screenshots/History.png)
+
 ## System Architecture
 
 The system follows the workflow below:
