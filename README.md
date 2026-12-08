@@ -1,0 +1,221 @@
+# Edge-Based AI Monitoring System for Early Detection of Avian Diseases in Poultry Farms
+
+An edge-oriented AI-based poultry health monitoring prototype that combines image classification, prediction uncertainty, environmental risk assessment and temporal evidence accumulation to support early identification of potential poultry health concerns.
+
+## Overview
+
+The system uses a deep learning-based image classifier to identify five poultry health conditions:
+
+- Healthy
+- Bumblefoot
+- Coryza
+- Chronic Respiratory Disease (CRD)
+- Fowlpox
+
+Instead of relying solely on a single image prediction, the system incorporates prediction confidence, uncertainty estimation, environmental risk factors and accumulated temporal evidence to determine whether an alert should be generated.
+
+The prototype processes uploaded images locally and provides monitoring results through a web-based dashboard.
+
+## Key Features
+
+- **Multi-class Disease Classification:** Uses MobileNetV2 to classify poultry images into five health categories.
+- **Uncertainty Estimation:** Uses prediction probabilities and entropy-based uncertainty estimation.
+- **Environmental Risk Assessment:** Considers temperature, humidity and ammonia levels.
+- **Temporal Evidence Accumulation:** Combines repeated observations using a time-decay mechanism.
+- **Adaptive Alert Thresholding:** Adjusts alert thresholds according to environmental risk.
+- **Monitoring Dashboard:** Displays classification results, confidence, uncertainty, evidence scores and alert status.
+- **Historical Records:** Stores monitoring metadata using SQLite.
+- **Model Evaluation:** Includes experiments comparing MobileNetV2, MobileNetV3Small and EfficientNetB0.
+
+## System Architecture
+
+The system follows the workflow below:
+
+1. Poultry image is uploaded through the React interface.
+2. The backend applies the image-processing and frame-sampling policy.
+3. MobileNetV2 generates class probabilities.
+4. Prediction confidence and uncertainty are calculated.
+5. Environmental risk is estimated using temperature, humidity and ammonia inputs.
+6. Temporal evidence is accumulated across repeated observations.
+7. An adaptive threshold is applied to determine the alert status.
+8. Monitoring metadata is stored in SQLite.
+9. Results are displayed on the dashboard.
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Python, FastAPI |
+| Deep Learning | TensorFlow, Keras, MobileNetV2 |
+| Database | SQLite |
+| Model Evaluation | Python, Scikit-learn |
+| Development Tools | VS Code, Git, GitHub |
+
+## Model Performance
+
+Three CNN architectures were evaluated using the same test dataset.
+
+| Model | Accuracy | Macro ROC-AUC | Model Size | Inference Latency |
+|---|---:|---:|---:|---:|
+| MobileNetV2 | 90.56% | 0.9876 | 23.31 MB | 186.21 ms |
+| MobileNetV3Small | 83.99% | 0.9737 | 8.63 MB | 153.70 ms |
+| EfficientNetB0 | 91.38% | 0.9870 | 27.67 MB | 288.30 ms |
+
+MobileNetV2 was selected for integration based on its balance of classification performance, model size and inference efficiency.
+
+*Note: Inference latency represents the measured local experimental environment and may vary across hardware and software configurations.*
+
+## Innovation Experiment
+
+The prototype evaluates an alert-generation mechanism that combines:
+
+- Prediction uncertainty
+- Environmental risk
+- Temporal evidence accumulation
+- Adaptive alert thresholds
+
+A controlled experiment compares a fixed-confidence baseline, a temporal-evidence approach and the complete uncertainty-aware adaptive mechanism.
+
+The experiment uses grouped test images to simulate repeated observations. It is a proof-of-concept evaluation and does not represent real-world poultry farm deployment or clinical validation.
+
+## Project Structure
+
+```text
+poultry_health_system/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── classification/
+│   │   ├── database/
+│   │   ├── detection/
+│   │   └── risk/
+│   ├── requirements.txt
+│   └── test_*.py
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── experiments/
+│   ├── evaluate_auc.py
+│   ├── generate_evaluation_graphs.py
+│   ├── innovation_experiment.py
+│   ├── innovation_results.csv
+│   └── train_comparison_models.py
+│
+├── ml/
+│   ├── evaluation/
+│   └── training/
+│
+├── models/
+│   ├── comparison/
+│   ├── poultry_mobilenetv2.keras
+│   └── poultry_mobilenetv2_metadata.json
+│
+├── prepare_clean_dataset.py
+├── .gitignore
+└── README.md
+```
+
+## Installation and Execution
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/ISharmaCodes/poultry-health-monitoring-system.git
+cd poultry-health-monitoring-system
+```
+
+### 2. Set up the backend
+
+```bash
+cd backend
+python -m venv venv
+```
+
+Activate the virtual environment.
+
+Windows:
+
+```powershell
+venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Start the FastAPI server:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+The backend runs at:
+
+`http://127.0.0.1:8000`
+
+### 3. Set up the frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The frontend runs at:
+
+`http://localhost:5173`
+
+## Dataset
+
+The project uses the Poultry Disease Detection dataset from Roboflow Universe.
+
+Dataset: [Poultry Disease Detection – Roboflow](https://universe.roboflow.com/poultrydiseasedetection/poultry-disease-detection-quprj/dataset/9)
+
+The cleaned dataset contains 4,871 images divided into training, validation and testing sets.
+
+The dataset itself is not included in this repository.
+
+## Project Scope and Limitations
+
+- The current implementation is a local software prototype.
+- Image input is provided through manual uploads rather than a live camera feed.
+- Environmental readings are simulated inputs rather than measurements from physical sensors.
+- The system does not use physical edge hardware such as Raspberry Pi or NVIDIA Jetson.
+- Temporal monitoring is demonstrated through repeated image-based observations.
+- The classifier identifies the five trained health categories and does not diagnose Avian Influenza.
+- The system is intended as an experimental monitoring and decision-support prototype, not a replacement for veterinary diagnosis.
+
+## Code Availability
+
+The complete source code, model integration, evaluation scripts and experimental results are available in this repository:
+
+[GitHub Repository](https://github.com/ISharmaCodes/poultry-health-monitoring-system)
+
+## Authors
+
+**Isha Sharma**  
+**C. S. Gaayathri**
+
+School of Computer Science and Engineering  
+Vellore Institute of Technology, Vellore, India
+
+## Project Guide
+
+**Dr. Aswani Kumar Cherukuri**
+
+School of Computer Science and Engineering  
+Vellore Institute of Technology, Vellore, India
+
+## Acknowledgment
+
+We sincerely thank our project guide, Dr. Aswani Kumar Cherukuri, for his guidance and support throughout this project.
