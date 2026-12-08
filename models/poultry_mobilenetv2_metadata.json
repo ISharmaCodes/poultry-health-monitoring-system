@@ -1,0 +1,17 @@
+{
+    "model": "MobileNetV2",
+    "weights": "ImageNet",
+    "image_size": [
+        224,
+        224
+    ],
+    "classes": [
+        "Healthy",
+        "Bumblefoot",
+        "Coryza",
+        "CRD",
+        "Fowlpox"
+    ],
+    "num_classes": 5,
+    "validation_accuracy": 0.9095890522003174
+}

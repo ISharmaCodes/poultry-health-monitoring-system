@@ -1,0 +1,102 @@
+{
+    "model": "EfficientNetB0",
+    "test_accuracy": 0.9138166894664843,
+    "macro_roc_auc": 0.9869889357378636,
+    "weighted_roc_auc": 0.9803501839568276,
+    "best_stage1_validation_accuracy": 0.9013698697090149,
+    "best_stage2_validation_accuracy": 0.9260274171829224,
+    "average_inference_latency_ms": 288.2984899915755,
+    "model_size_mb": 27.667792320251465,
+    "total_parameters": 4055976,
+    "stage1_training_time_seconds": 775.819961309433,
+    "stage2_training_time_seconds": 433.27422547340393,
+    "classification_report": {
+        "Bumblefoot": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 33.0
+        },
+        "CRD": {
+            "precision": 0.9043478260869565,
+            "recall": 0.8630705394190872,
+            "f1-score": 0.8832271762208068,
+            "support": 241.0
+        },
+        "Coryza": {
+            "precision": 0.8641975308641975,
+            "recall": 0.875,
+            "f1-score": 0.8695652173913043,
+            "support": 160.0
+        },
+        "Fowlpox": {
+            "precision": 0.851063829787234,
+            "recall": 1.0,
+            "f1-score": 0.9195402298850575,
+            "support": 40.0
+        },
+        "Healthy": {
+            "precision": 0.9536679536679536,
+            "recall": 0.9610894941634242,
+            "f1-score": 0.9573643410852714,
+            "support": 257.0
+        },
+        "accuracy": 0.9138166894664843,
+        "macro avg": {
+            "precision": 0.9146554280812683,
+            "recall": 0.9398320067165022,
+            "f1-score": 0.925939392916488,
+            "support": 731.0
+        },
+        "weighted avg": {
+            "precision": 0.9143018444724782,
+            "recall": 0.9138166894664843,
+            "f1-score": 0.9135600945364434,
+            "support": 731.0
+        }
+    },
+    "confusion_matrix": [
+        [
+            33,
+            0,
+            0,
+            0,
+            0
+        ],
+        [
+            0,
+            208,
+            21,
+            0,
+            12
+        ],
+        [
+            0,
+            15,
+            140,
+            5,
+            0
+        ],
+        [
+            0,
+            0,
+            0,
+            40,
+            0
+        ],
+        [
+            0,
+            7,
+            1,
+            2,
+            247
+        ]
+    ],
+    "class_names": [
+        "Bumblefoot",
+        "CRD",
+        "Coryza",
+        "Fowlpox",
+        "Healthy"
+    ]
+}

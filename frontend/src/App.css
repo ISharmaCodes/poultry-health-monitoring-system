@@ -1,0 +1,652 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f7fa;
+  color: #1f2937;
+}
+
+button {
+  font-family: inherit;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 250px;
+  min-height: 100vh;
+  background: #111827;
+  color: white;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  margin-bottom: 35px;
+}
+
+.logo-icon {
+  font-size: 30px;
+}
+
+.logo h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.logo span {
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #d1d5db;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: #1f2937;
+  color: white;
+}
+
+.system-status {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  background: #1f2937;
+  border-radius: 10px;
+}
+
+.system-status strong,
+.system-status span {
+  display: block;
+}
+
+.system-status strong {
+  font-size: 13px;
+}
+
+.system-status span {
+  color: #9ca3af;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+/* Main */
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-x: hidden;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.topbar p {
+  margin: 6px 0 0;
+  color: #6b7280;
+}
+
+.connection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  background: white;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+/* Statistics */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #e5e7eb;
+}
+
+.stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stat-card span,
+.stat-card strong {
+  display: block;
+}
+
+.stat-card span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.stat-card strong {
+  font-size: 25px;
+  margin-top: 4px;
+}
+
+/* Dashboard cards */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.monitor-card,
+.alerts-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.card-header p {
+  margin: 5px 0 0;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.live-badge {
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.camera-placeholder {
+  height: 330px;
+  border-radius: 10px;
+  background: #111827;
+  color: #9ca3af;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.camera-placeholder h3 {
+  margin: 14px 0 5px;
+  color: white;
+}
+
+.camera-placeholder p {
+  margin: 0;
+  max-width: 300px;
+  font-size: 13px;
+}
+
+/* Alerts */
+
+.alert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.alert-item:last-child {
+  border-bottom: none;
+}
+
+.alert-item strong,
+.alert-item span {
+  display: block;
+}
+
+.alert-item strong {
+  font-size: 14px;
+}
+
+.alert-item div span {
+  color: #6b7280;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.risk-label {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* Live Monitoring */
+
+.monitor-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.live-camera-card,
+.summary-card,
+.bird-detail-card,
+.birds-table-card,
+.alerts-page-card,
+.empty-page-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.live-camera {
+  height: 450px;
+  background: #111827;
+  border-radius: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.camera-message p {
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+/* Fake bird detection boxes */
+
+.bird-box {
+  position: absolute;
+  z-index: 2;
+  width: 100px;
+  height: 120px;
+  background: transparent;
+  border: 2px solid #22c55e;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+}
+
+.bird-box span {
+  position: absolute;
+  top: -25px;
+  left: -2px;
+  background: #22c55e;
+  padding: 4px 7px;
+  font-size: 11px;
+  border-radius: 4px 4px 0 0;
+}
+
+.bird-box small {
+  position: absolute;
+  bottom: -22px;
+  left: 0;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.bird-0 {
+  left: 18%;
+  top: 22%;
+  border-color: #ef4444;
+}
+
+.bird-0 span {
+  background: #ef4444;
+}
+
+.bird-1 {
+  left: 55%;
+  top: 18%;
+}
+
+.bird-2 {
+  left: 35%;
+  top: 58%;
+}
+
+.bird-3 {
+  left: 70%;
+  top: 60%;
+  border-color: #f59e0b;
+}
+
+.bird-3 span {
+  background: #f59e0b;
+}
+
+
+/* Monitoring summary */
+
+.summary-card h2 {
+  margin-top: 0;
+  font-size: 17px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 17px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row span {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.summary-row strong {
+  font-size: 16px;
+}
+
+
+/* Bird details */
+
+.bird-detail-card {
+  margin-bottom: 20px;
+}
+
+.bird-details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+
+.detail-box {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.detail-box span {
+  display: block;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.detail-box strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+
+/* Status badges */
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.status-badge.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-badge.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* Birds table */
+
+.birds-table-card {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 15px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+
+th {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+
+/* Alerts page */
+
+.large-alert {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.large-alert:last-child {
+  border-bottom: none;
+}
+
+.large-alert strong {
+  font-size: 15px;
+}
+
+.large-alert p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.large-alert span {
+  color: #6b7280;
+  font-size: 11px;
+}
+
+
+/* Empty pages */
+
+.empty-page-card {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #6b7280;
+}
+
+.empty-page-card h2 {
+  color: #1f2937;
+  margin: 15px 0 5px;
+}
+
+.empty-page-card p {
+  font-size: 13px;
+}
+
+/* ---------------- AI Monitoring Enhancements ---------------- */
+
+.card-header h2,
+.summary-card h2,
+.bird-detail-card h2 {
+  color: #1f2937;
+}
+
+.card-header p {
+  color: #6b7280;
+}
+
+.live-camera-card input[type="file"] {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #374151;
+  font-size: 13px;
+}
+
+.live-camera-card button {
+  border: none;
+  border-radius: 8px;
+  background: #111827;
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.live-camera-card button:hover:not(:disabled) {
+  opacity: 0.85;
+}
+
+.live-camera-card button:disabled {
+  opacity: 0.5;
+}
+
+.detail-box small {
+  display: block;
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 11px;
+}
+
+.bird-detail-card .card-header h2 {
+  color: #1f2937;
+}
+
+/* Alert emphasis */
+
+.status-badge.high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.status-badge.low {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-grid,
+  .monitor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .bird-details-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    width: 200px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  .stats-grid,
+  .bird-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

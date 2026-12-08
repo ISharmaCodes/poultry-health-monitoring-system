@@ -1,0 +1,41 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# Dataset and generated outputs
+data/
+outputs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+backend/database/
+
+# Old model and unnecessary weights
+models/avian_disease_model.h5
+backend/yolo11n.pt
+
+# Test media
+backend/*.jpg
+backend/*.jpeg
+backend/*.png
+backend/*.mp4
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Comparison model binaries
+models/comparison/*.keras
